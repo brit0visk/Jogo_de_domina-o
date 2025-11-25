@@ -17,13 +17,22 @@ int* conj_jogadas_pll(int i, int* respostas){
 
     /*Escolher os vértices do meio*/
     for(int k = 3; k < i-1; ++k){
-        nim_alcancados[k] = respostas[k-2] ^ respostas[i-k-1];
 
+        if ((respostas[k-2] == 0 || respostas[k-2] == 1) && (respostas[i-k-1] == 0 || respostas[i-k-1] == 1)){ 
+            if(respostas[k-2] + respostas[i-k-1] == 1) nim_alcancados[k] = 0;
+            else nim_alcancados[k] = 1;
+            
+        }
+        else{
+
+            nim_alcancados[k] = respostas[k-2] ^ respostas[i-k-1];
+        }
+
+       
         // cout << "Jogando em " << k << "\n";
         // cout << respostas[k-2] << " oplus " << respostas[i-k-1] << " = " << nim_alcancados[k] << "\n\n";
     }
 
-    
     return nim_alcancados;
 }
 
@@ -37,7 +46,6 @@ int* nim_pll(int n){
     p[2] = 2;
     p[3] = 3;
     p[4] = 1;
-    p[5] = 4;
 
     for (int i = 6; i < n+1; i++){
         p[i] = mex(conj_jogadas_pll(i, p), i+2);
